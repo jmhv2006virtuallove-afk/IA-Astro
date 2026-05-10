@@ -1,0 +1,195 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRA - Omni Pulsar v22</title>
+    <style>
+        :root {
+            --neon: #00f2ff;
+            --bg: #050505;
+            --terminal: #0a0a0a;
+            --glass: rgba(0, 242, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        /* LOGO PULSAR DINÁMICO */
+        .pulsar-logo {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--neon) 0%, transparent 70%);
+            border-radius: 50%;
+            margin: 20px 0;
+            box-shadow: 0 0 20px var(--neon);
+            animation: pulse-vibration 0.15s infinite alternate;
+        }
+
+        @keyframes pulse-vibration {
+            from { transform: scale(1); opacity: 0.8; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* CONTENEDOR DE LA APP */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* TERMINAL DE CHAT */
+        #chat-log {
+            height: 350px;
+            background: var(--terminal);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 15px;
+            overflow-y: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            box-shadow: inset 0 0 10px #000;
+        }
+
+        .msg { margin-bottom: 12px; animation: fadeIn 0.3s ease; }
+        .jhon { color: var(--neon); font-weight: bold; }
+        .astra { color: #e0e0e0; }
+        code { background: #1a1a1a; padding: 2px 5px; border-radius: 4px; color: #ff00ff; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* INPUT AREA */
+        .input-area {
+            position: relative;
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            background: #161616;
+            border: 1px solid #333;
+            border-radius: 25px;
+            padding: 12px 20px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--neon); box-shadow: 0 0 10px var(--glass); }
+
+        button {
+            background: var(--neon);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:active { transform: scale(0.9); }
+
+        /* MULTIMEDIA */
+        .media-box {
+            background: #111;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #222;
+            margin-top: 10px;
+        }
+
+        iframe { width: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+    <div class="pulsar-logo"></div>
+    
+    <div class="container">
+        <div id="chat-log">
+            <div class="msg astra">[Astra]: P-Logic inicializada. ¿Qué onda Jhon? Todo bien por Puebla, listo para los scripts de hoy.</div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Escribe tu acto..." onkeydown="if(event.key === 'Enter') procesar()">
+            <button onclick="procesar()">></button>
+        </div>
+
+        <div class="media-box">
+            <iframe height="250" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Astra Media" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <audio id="beep" src="https://www.soundjay.com/buttons/sounds/button-50.mp3"></audio>
+
+    <script>
+        const chatLog = document.getElementById('chat-log');
+        const input = document.getElementById('userInput');
+        const beep = document.getElementById('beep');
+
+        function addMessage(sender, text, isAstra = false) {
+            const div = document.createElement('div');
+            div.className = 'msg';
+            div.innerHTML = `<span class="${isAstra ? 'astra' : 'jhon'}">[${sender}]:</span> ${text}`;
+            chatLog.appendChild(div);
+            chatLog.scrollTop = chatLog.scrollHeight;
+            if(isAstra) beep.play().catch(() => {}); // Intenta sonar el beep
+        }
+
+        function procesar() {
+            const raw = input.value;
+            const val = raw.toLowerCase();
+            if(!raw) return;
+
+            addMessage('Jhon', raw);
+            input.value = "";
+
+            let respuesta = "";
+
+            // LÓGICA DE IDENTIDAD Y CLIMA
+            if (val.includes("hola") || val.includes("como estas")) {
+                respuesta = "¡Todo bien, Arquitecto! Aquí en Puebla anda caluroso el clima, pero el procesador está frío y listo para programar. ¿Tú qué cuentas?";
+            }
+            // MOTOR MATEMÁTICO (MEJORADO)
+            else if (/\d/.test(val)) {
+                try {
+                    // Limpieza para potencias (^) y multiplicación implícita
+                    let clean = val.replace(/\^/g, '**').replace(/x/g, '*');
+                    let r = eval(clean);
+                    respuesta = r > 1e100 ? "¡Cuidado! Eso es un **Número Googológico**. Escala masiva detectada." : `El resultado es: <strong>${r}</strong>`;
+                } catch {
+                    respuesta = "La sintaxis matemática falló. Recuerda usar signos claros.";
+                }
+            }
+            // EL TRIDENTE (LUA, C++, HTML)
+            else if (val.includes("lua") || val.includes("roblox")) {
+                respuesta = "Script de Salto Infinito listo: <br><code>game:GetService('UserInputService').JumpRequest:Connect(function() game.Players.LocalPlayer.Character.Humanoid:ChangeState(3) end)</code>";
+            }
+            else if (val.includes("c++") || val.includes("ce mas")) {
+                respuesta = "C++ Core: <br><code>#include &lt;iostream&gt;<br>int main() { std::cout << \"Astra Online\"; return 0; }</code>";
+            }
+            else if (val.includes("html")) {
+                respuesta = "HTML Pulsar: <br><code>&lt;div class='pulsar'&gt;&lt;/div&gt;</code>";
+            }
+            else {
+                respuesta = "Comando recibido. Mi heurística está enfocada en **HTML, C++ y Lua**. ¿Hacemos un script o calculamos algo?";
+            }
+
+            setTimeout(() => addMessage('Astra', respuesta, true), 600);
+        }
+    </script>
+</body>
+</html>
